@@ -10,14 +10,15 @@ export const createUser = async (userDTO: signupDTO) => {
   if (user)
     throw new ConflictException("User with this name/number already exists");
   try {
-    return await prisma.user.create({
-      data: {
-        username: userDTO.username,
-        number: userDTO.number,
-        password: await hash(userDTO.password),
-      },
-      omit: { password: true },
-    });
+  return await prisma.user.create({
+    data: {
+      username: userDTO.username,
+      number: userDTO.number,
+      password: await hash(userDTO.password),
+      role: userDTO.role,
+    },
+    omit: { password: true },
+  });
   } catch (err) {
     throw new BadRequestException(
       `Failed to create user: ${(err as Error).message}`,
