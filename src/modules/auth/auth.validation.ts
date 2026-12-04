@@ -11,7 +11,7 @@ export const signup = {
         message:
           "make sure that password at least contains 8 characters, contains a number, a lowercase letter and an uppercase letter",
       }),
-      confirmPassword: z.string(),
+      confirmPassword: z.string({ message: "confirmPassword is required" }),
     })
     .refine((data) => data.password === data.confirmPassword, {
       message: "password and confirmPassword are mismatched",
